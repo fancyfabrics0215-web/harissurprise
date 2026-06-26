@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise For Haris! 🐼🎉</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d0a1b;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Full Background Setup */
+        .bg-image {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1513151233558-d860c5398176'); 
+            background-size: cover;
+            background-position: center;
+            filter: blur(6px) brightness(30%);
+            z-index: -1;
+        }
+
+        /* Glassmorphism Common Container Style */
+        .box-panel {
+            text-align: center;
+            background: rgba(30, 27, 52, 0.90);
+            padding: 35px 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            max-width: 360px;
+            width: 85%;
+            backdrop-filter: blur(10px);
+            display: none; 
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Form Inputs & Global Buttons */
+        input {
+            width: 100%; padding: 14px; font-size: 18px; border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5);
+            color: white; margin-bottom: 20px; text-align: center; outline: none;
+        }
+        button {
+            width: 100%; padding: 14px; font-size: 16px;
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            color: white; border: none; border-radius: 10px; cursor: pointer;
+            font-weight: bold; box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            margin-top: 10px; transition: transform 0.2s;
+        }
+        button:active { transform: scale(0.98); }
+        .error { color: #ff4757; font-weight: 500; margin-top: 15px; }
+
+        /* Screen 1: PIN Box Setup */
+        #pinScreen { display: flex; flex-direction: column; }
+
+        /* Screen 2: Loading Panda Screen */
+        .panda-sticker { font-size: 70px; animation: bounce 1s infinite alternate; }
+        .progress-bar {
+            width: 100%; height: 8px; background: rgba(255,255,255,0.1);
+            border-radius: 5px; margin: 20px 0; overflow: hidden;
+        }
+        .progress-fill {
+            width: 0%; height: 100%; background: #2ed573;
+            animation: loadProgress 3s linear forwards;
+        }
+
+        /* Screen 3: Made Something Special Intro */
+        .sub-text { color: #ffeaa7; font-size: 15px; margin: 15px 0; font-style: italic; }
+
+        /* Screen 4: Age Countdown Screen */
+        .gradient-text {
+            background: linear-gradient(45deg, #ff7675, #ffeaa7, #55efc4, #a29bfe);
+            background-size: 300%; -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; animation: gradientShift 4s infinite;
+        }
+        .age-text { font-size: 18px; color: #f1f2f6; margin: 20px 0; line-height: 1.6; }
+
+        /* Screen 5: Swiping Memories Slider */
+        .slider-container {
+            position: relative; width: 100%; height: 220px;
+            margin: 20px 0; overflow: hidden; border-radius: 15px;
+        }
+        .slide-img {
+            position: absolute; top:0; left:0; width:100%; height:100%;
+            object-fit: cover; opacity: 0; transition: opacity 0.6s ease-in-out;
+            border: 3px solid #fff; border-radius: 15px;
+        }
+        .slide-img.active { opacity: 1; }
+
+        /* Screen 6: Letter Envelope System */
+        .envelope-wrapper { margin: 30px 0; cursor: pointer; position: relative; }
+        .envelope-icon { font-size: 80px; transition: transform 0.4s; }
+        .envelope-wrapper:hover .envelope-icon { transform: scale(1.1) rotate(-5deg); }
+        .letter-content {
+            background: #fff; color: #2f3542; padding: 20px;
+            border-radius: 12px; text-align: left; font-size: 14px;
+            line-height: 1.6; box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+            display: none; animation: slideDown 0.5s ease forwards;
+            margin-top: 15px; border-left: 5px solid #ff4757;
+        }
+
+        /* Fireworks and Celebration Effects */
+        .firework {
+            position: absolute; bottom: -10px; width: 4px; height: 4px;
+            background: #ff4757; border-radius: 50%; opacity: 0;
+            animation: shootUp 2.5s ease-out infinite;
+        }
+        .flower {
+            position: absolute; top: -20px; font-size: 20px;
+            animation: fallDown 4s linear infinite; pointer-events: none;
+        }
+
+        /* Keyframes Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+        @keyframes loadProgress { to { width: 100%; } }
+        @keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        @keyframes shootUp {
+            0% { transform: translateY(0); opacity: 1; width: 4px; height: 4px; }
+            50% { opacity: 1; width: 6px; height: 6px; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-90vh); opacity: 0; width: 50px; height: 50px; background: radial-gradient(circle, #ffeaa7 10%, transparent 60%); box-shadow: 0 0 20px #ff7675, 30px -30px #55efc4, -30px 40px #a29bfe; }
+        }
+        @keyframes fallDown {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-image"></div>
+    <div id="effectContainer" style="position: absolute; width:100%; height:100%; overflow:hidden; pointer-events:none; z-index:99;"></div>
+
+    <!-- HTML5 Audio Node (Bypassed source tracking to prevent blocking codes) -->
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- 1. PIN Screen -->
+    <div id="pinScreen" class="box-panel" style="display: flex;">
+        <h2>🔒 Tukkur tukkur na dekh Pin Laga guess krke </h2>
+        <p style="font-size:12px; color:#a4b0be; margin-bottom:15px;">Hint: 0101 (DDMM)</p>
+        <input type="text" id="pinInput" placeholder="Enter PIN (e.g. 0101)" maxlength="4">
+        <button onclick="verifyPin()">Unlock Surprise</button>
+        <div id="errorMsg" class="error"></div>
+    </div>
+
+    <!-- 2. Loading Screen -->
+    <div id="loadingScreen" class="box-panel">
+        <div class="panda-sticker">🐼</div>
+        <h3 style="margin-top: 10px;">Loading Something Special...</h3>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+    </div>
+
+    <!-- 3. Special Day Screen -->
+    <div id="specialDayScreen" class="box-panel">
+        <div style="font-size: 50px;">🎂</div>
+        <h2 class="gradient-text" style="font-size: 1.8rem;">Friendship Anniversary!</h2>
+        <p class="sub-text">"I made something special for you..."</p>
+        <button onclick="showAgeScreen()">Start ✨</button>
+    </div>
+
+    <!-- 4. Age Accomplished Screen -->
+    <div id="ageScreen" class="box-panel">
+        <h2 class="gradient-text">🎉 Happy Friends My Brother from another mother! ❤️</h2>
+        <p id="calculatedAge" class="age-text"></p>
+        <button onclick="showMemoriesScreen()">Next Memory ➡️</button>
+    </div>
+
+    <!-- 5. Swipe Memories Screen -->
+    <div id="memoriesScreen" class="box-panel">
+        <h3 class="gradient-text">📸 Special Memories</h3>
+        
+        <div class="slider-container">
+            <img class="slide-img active" src="https://i.postimg.cc/Tp5MH3yZ/Screenshot-10.png">
+            <img class="slide-img" src="https://i.postimg.cc/fJSngR3F/Screenshot-11.png">
+            <img class="slide-img" src="https://i.postimg.cc/zVHZPGLt/Screenshot-12.png">
+            <img class="slide-img" src="https://i.postimg.cc/2VLRXSqw/Screenshot-13.png">
+        </div>
+
+        <button onclick="nextSlide()" style="background:#55efc4; color:#0d0a1b; margin-bottom: 10px;">Swipe Pic 🔄</button>
+        <button onclick="showLetterScreen()">Read Message 💌</button>
+    </div>
+
+    <!-- 6. Love Letter Envelope Screen -->
+    <div id="letterScreen" class="box-panel">
+        <h3 class="gradient-text">✉️ I Have a Letter For You</h3>
+        
+        <div class="envelope-wrapper" onclick="openLetter()">
+            <div id="envelopeIcon" class="envelope-icon">✉️</div>
+            <div id="letterContent" class="letter-content">
+                Dearest Haris, <br><br>
+                Happy Friends day to my absolute favorite human! 🎉 Tujh jaise dost kismat walon ko milte hain jo har mushkil aur har khushi mein boht waqt se mere sath khada hai. Thank you meri life mein itni hansi, pagalpanti aur sukoon lane ke liye. Tu sirf mera dost nahi, meri family hai. Allah tujhe hamesha khush rakhe, kamyab kare, aur hamari ye dosti aise hi hamesha salamat rahe. Chal ab jaldi se niche celebrate pr daba de! 🎂🎈<br><br>
+                 <br><br>
+                 <i>"Log aate hain aur chale jate hain zindagi se<br>
+                 Magar tu aya ha to gya hii ni kameene "</i> ❤️
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+            <button onclick="triggerCelebration()" style="background: #2ed573;">Celebrate 🎆</button>
+            <button onclick="restartSurprise()" style="background: #747d8c;">Restart 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        const CORRECT_PIN = "0101"; 
+        const BIRTH_YEAR = 2019; 
+
+        let currentSlideIndex = 0;
+        let celebrationActive = false;
+
+        function verifyPin() {
+            const enteredPin = document.getElementById("pinInput").value.trim();
+            if (enteredPin === CORRECT_PIN) {
+                document.getElementById("pinScreen").style.display = "none";
+                document.getElementById("loadingScreen").style.display = "block";
+                
+                // Safe audio execution context
+                try {
+                    const music = document.getElementById("bgMusic");
+                    if(music.getAttribute('src') !== "") {
+                        music.volume = 0.7;
+                        music.play().catch(e => console.log("Audio play caught safely."));
+                    }
+                } catch (err) {}
+
+                setTimeout(() => {
+                    document.getElementById("loadingScreen").style.display = "none";
+                    document.getElementById("specialDayScreen").style.display = "block";
+                }, 3000);
+            } else {
+                document.getElementById("errorMsg").innerText = "❌ Incorrect Birth PIN! Use DDMM format.";
+            }
+        }
+
+        function showAgeScreen() {
+            document.getElementById("specialDayScreen").style.display = "none";
+            document.getElementById("ageScreen").style.display = "block";
+
+            const today = new Date();
+            const birthDay = parseInt(CORRECT_PIN.substring(0,2));
+            const birthMonth = parseInt(CORRECT_PIN.substring(2,4)) - 1;
+            const birthDate = new Date(BIRTH_YEAR, birthMonth, birthDay);
+
+            let years = today.getFullYear() - birthDate.getFullYear();
+            let months = today.getMonth() - birthDate.getMonth();
+            let days = today.getDate() - birthDate.getDate();
+
+            if (days < 0) {
+                months--;
+                days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            document.getElementById("calculatedAge").innerHTML = `You Have successfully completed <br><b style="color:#ff6b81; font-size:22px;">${years} Years, ${months} Months, and ${days} Days</b> <br>with me Thanks✨`;
+        }
+
+        function showMemoriesScreen() {
+            document.getElementById("ageScreen").style.display = "none";
+            document.getElementById("memoriesScreen").style.display = "block";
+        }
+
+        function nextSlide() {
+            const slides = document.querySelectorAll('.slide-img');
+            slides[currentSlideIndex].classList.remove('active');
+            currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+            slides[currentSlideIndex].classList.add('active');
+        }
+
+        function showLetterScreen() {
+            document.getElementById("memoriesScreen").style.display = "none";
+            document.getElementById("letterScreen").style.display = "block";
+        }
+
+        function openLetter() {
+            const icon = document.getElementById("envelopeIcon");
+            const content = document.getElementById("letterContent");
+            icon.innerHTML = "📂";
+            content.style.display = "block";
+        }
+
+        function triggerCelebration() {
+            if (celebrationActive) return;
+            celebrationActive = true;
+            const container = document.getElementById("effectContainer");
+
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement("div");
+                    firework.className = "firework";
+                    firework.style.left = `${Math.random() * 90}%`;
+                    firework.style.animationDelay = `${Math.random() * 0.5}s`;
+                    const colors = ['#ffeaa7', '#ff7675', '#55efc4', '#a29bfe', '#ff9ff3'];
+                    firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    container.appendChild(firework);
+                }, i * 400);
+            }
+
+            const flowers = ['🌸', '🌹', '🌷', '💐', '🌻'];
+            for (let i = 0; i < 35; i++) {
+                const fl = document.createElement("div");
+                fl.className = "flower";
+                fl.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+                fl.style.left = `${Math.random() * 100}%`;
+                fl.style.animationDelay = `${Math.random() * 3}s`;
+                fl.style.animationDuration = `${3 + Math.random() * 3}s`;
+                container.appendChild(fl);
+            }
+
+            setTimeout(() => {
+                container.innerHTML = "";
+                celebrationActive = false;
+            }, 8000);
+        }
+
+        function restartSurprise() {
+            document.getElementById("effectContainer").innerHTML = "";
+            document.getElementById("envelopeIcon").innerHTML = "✉️";
+            document.getElementById("letterContent").style.display = "none";
+            document.getElementById("pinInput").value = "";
+            document.getElementById("errorMsg").innerText = "";
+            
+            document.getElementById("letterScreen").style.display = "none";
+            document.getElementById("pinScreen").style.display = "flex";
+        }
+    </script>
+</body>
+</html>
